@@ -1,0 +1,5 @@
+{
+  "name": "obsidian-vault",
+  "version": "0.1.0",
+  "description": "Lädt in jeder Session die Regeln aus dem eigenen Obsidian-Vault (CLAUDE.md im Vault), damit Claude auf jedem System gleich mit den Projektnotizen umgeht."
+}
