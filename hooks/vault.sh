@@ -1,17 +1,17 @@
 #!/bin/sh
-# Die Regeln liegen im Vault, nicht im Plugin: so wandern sie mit dem Vault-Sync auf jedes System.
-# Pro Rechner ist nur der Vault-Pfad verschieden: $OBSIDIAN_VAULT oder eine Zeile in ~/.claude/obsidian-vault.
+# The rules live in the vault, not in the plugin: that way they travel with the vault sync to every machine.
+# Only the vault path differs per machine: $OBSIDIAN_VAULT or one line in ~/.claude/obsidian-vault.
 VAULT="${OBSIDIAN_VAULT:-$(cat "$HOME/.claude/obsidian-vault" 2>/dev/null)}"
 case "$VAULT" in "~"*) VAULT="$HOME${VAULT#\~}" ;; esac
 RULES="$VAULT/CLAUDE.md"
 
 if [ -z "$VAULT" ] || [ ! -f "$RULES" ]; then
   ROOT="${CLAUDE_PLUGIN_ROOT:-$(cd "$(dirname "$0")/.." && pwd)}"
-  echo "Obsidian-Vault auf diesem Rechner nicht eingerichtet (kein Pfad in ~/.claude/obsidian-vault oder keine CLAUDE.md im Vault). Einrichtung: der Nutzer tippt /obsidian-vault:setup (Plugin-Ordner mit Vorlagen: $ROOT). Bis dahin nichts in einen Vault schreiben; den Nutzer nur darauf hinweisen, wenn es um Projektnotizen geht."
+  echo "Obsidian vault is not set up on this machine (no path in ~/.claude/obsidian-vault, or no CLAUDE.md in the vault). To set it up, the user types /obsidian-vault:setup (plugin folder with templates: $ROOT). Until then, write nothing into any vault; mention this to the user only when project notes come up."
   exit 0
 fi
 
-echo "Obsidian-Vault auf diesem Rechner: $VAULT"
-echo "Regeln aus $RULES, sie gelten für jedes Lesen und Schreiben im Vault:"
+echo "Obsidian vault on this machine: $VAULT"
+echo "Rules from $RULES, they apply to every read and write in the vault:"
 echo
 cat "$RULES"

@@ -1,12 +1,12 @@
 ---
-description: Richtet den Obsidian-Vault auf diesem Rechner ein (Pfad, Zugriff, Regeldatei)
-argument-hint: "[Pfad zum Vault]"
+description: Set up the Obsidian vault on this machine (path, access, rules file)
+argument-hint: "[path to vault]"
 ---
 
-Richte den Obsidian-Vault für Claude Code auf diesem Rechner ein. Angegebener Pfad: `$ARGUMENTS`
+Set up the Obsidian vault for Claude Code on this machine. Path given: `$ARGUMENTS`
 
-1. **Vault-Pfad bestimmen.** Ist oben ein Pfad angegeben, nimm ihn. Sonst lies Obsidians eigene Vault-Liste (`obsidian.json`): macOS `~/Library/Application Support/obsidian/`, Linux `~/.config/obsidian/`, Windows `%APPDATA%\obsidian\`. Bei genau einem Vault schlage ihn vor, bei mehreren oder keinem frage den Nutzer. Prüfe, dass der Ordner existiert. Lege keinen Vault-Ordner an, ohne zu fragen.
-2. **Pfad speichern.** Schreibe den absoluten Pfad als einzige Zeile nach `~/.claude/obsidian-vault`.
-3. **Zugriff eintragen.** Zeige dem Nutzer die Änderung und trage den Pfad nach seinem Ja in `~/.claude/settings.json` unter `permissions.additionalDirectories` ein. Alle anderen Einträge der Datei bleiben unverändert. Steht der Pfad schon drin, ändere nichts.
-4. **Regeldatei anlegen.** Fehlt `CLAUDE.md` im Vault, kopiere `vault-template/CLAUDE.md` und `vault-template/Projekte/_Vorlage.md` aus dem Plugin-Ordner dorthin. Der Plugin-Ordner steht in der Sessionstart-Meldung dieses Plugins. Vorhandene Dateien im Vault nie überschreiben.
-5. **Melden.** Sage in zwei Zeilen, was eingetragen wurde und dass es ab der nächsten Session gilt.
+1. **Determine the vault path.** If a path is given above, use it. Otherwise read Obsidian's own vault list (`obsidian.json`): macOS `~/Library/Application Support/obsidian/`, Linux `~/.config/obsidian/`, Windows `%APPDATA%\obsidian\`. With exactly one vault, propose it; with several or none, ask the user. Check that the folder exists. Do not create a vault folder without asking.
+2. **Save the path.** Write the absolute path as the only line of `~/.claude/obsidian-vault`.
+3. **Grant access.** Show the user the change and, after their yes, add the path to `permissions.additionalDirectories` in `~/.claude/settings.json`. Leave every other entry in that file unchanged. If the path is already listed, change nothing.
+4. **Create the rules file.** If the vault has no `CLAUDE.md`, copy `vault-template/CLAUDE.md` and `vault-template/Projects/_Template.md` from the plugin folder into it. The plugin folder is named in this plugin's session-start message. Never overwrite existing files in the vault.
+5. **Report.** Say in two lines what was written and that it takes effect from the next session.

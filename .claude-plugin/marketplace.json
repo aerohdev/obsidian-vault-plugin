@@ -1,14 +1,14 @@
 {
   "$schema": "https://www.schemastore.org/claude-code-marketplace.json",
   "name": "obsidian-vault",
-  "description": "Einheitlicher Umgang mit dem Obsidian-Vault in jeder Claude-Code-Installation.",
+  "description": "Consistent handling of your Obsidian vault in every Claude Code installation.",
   "owner": {
     "name": "aerohdev"
   },
   "plugins": [
     {
       "name": "obsidian-vault",
-      "description": "Lädt die Vault-Regeln beim Sessionstart.",
+      "description": "Loads the vault rules at session start.",
       "source": "./",
       "category": "productivity"
     }

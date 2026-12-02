@@ -1,39 +1,39 @@
-# Regeln für Claude in diesem Vault
+# Rules for Claude in this vault
 
-Diese Datei wird in jeder Claude-Code-Session geladen. Änderungen hier gelten sofort auf allen Systemen.
+This file is loaded into every Claude Code session. Changes here take effect on all machines right away.
 
-## Wo was liegt
+## Where things live
 
-- `Projekte/<name>.md`: genau eine Notiz pro Projekt. `<name>` ist der Ordnername des Git-Repos (z. B. `mein-projekt`).
-- `Projekte/_Vorlage.md`: Vorlage für neue Projektnotizen.
-- Alles außerhalb von `Projekte/` gehört dem Nutzer. Dort nur lesen, nie schreiben, außer auf ausdrückliche Bitte.
+- `Projects/<name>.md`: exactly one note per project. `<name>` is the folder name of the Git repo (e.g. `my-project`).
+- `Projects/_Template.md`: template for new project notes.
+- Everything outside `Projects/` belongs to the user. Read only there, never write, unless explicitly asked.
 
-## Die Notiz zum aktuellen Projekt finden
+## Finding the note for the current project
 
-1. Name = Ordnername des Git-Root der Session.
-2. Datei = `Projekte/<name>.md`.
-3. Gibt es sie nicht: einmal fragen, ob sie aus der Vorlage angelegt werden soll.
+1. Name = folder name of the session's Git root.
+2. File = `Projects/<name>.md`.
+3. If it does not exist: ask once whether to create it from the template.
 
-## Wann lesen
+## When to read
 
-- Wenn der Nutzer nach Stand, nächsten Schritten oder früheren Entscheidungen fragt.
-- Vor größerer Arbeit in einem Projekt: Abschnitte „Stand“ und „Nächster Schritt“ lesen.
+- When the user asks about status, next steps or earlier decisions.
+- Before larger work in a project: read the "Status" and "Next step" sections.
 
-## Wann schreiben
+## When to write
 
-Nach erledigter Arbeit, die den Projektstand ändert:
+After finished work that changes the state of the project:
 
-- „Stand“ und „Nächster Schritt“ überschreiben, nicht anhängen. Je höchstens 5 Zeilen.
-- „Entscheidungen“: neue Zeile oben anhängen, Format `- JJJJ-MM-TT: Entscheidung, weil Grund`.
-- „Offene Fragen“: erledigte löschen, neue ergänzen.
-- `aktualisiert:` im Frontmatter auf das heutige Datum setzen.
+- Overwrite "Status" and "Next step", do not append. At most 5 lines each.
+- "Decisions": add a new line at the top, format `- YYYY-MM-DD: decision, because reason`.
+- "Open questions": delete resolved ones, add new ones.
+- Set `updated:` in the frontmatter to today's date.
 
-## Was nicht in den Vault gehört
+## What does not belong in the vault
 
-- Technische Details, die im Repo stehen (README, CLAUDE.md, Code). Im Vault nur Stand, Entscheidungen, nächste Schritte.
-- Zugangsdaten, Tokens, Kundendaten.
+- Technical details that live in the repo (README, CLAUDE.md, code). The vault holds only status, decisions and next steps.
+- Credentials, tokens, customer data.
 
 ## Format
 
-- Verweise auf andere Notizen als `[[Notizname]]`.
-- Sprache: Deutsch. Fachbegriffe und Bezeichner bleiben im Original.
+- Link to other notes as `[[Note name]]`.
+- Write in the language the existing notes use.

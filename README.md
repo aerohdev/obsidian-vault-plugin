@@ -1,29 +1,27 @@
 # obsidian-vault
 
-Ein Plugin für [Claude Code](https://claude.com/claude-code), das jeder Session beibringt, wie sie mit deinem [Obsidian](https://obsidian.md)-Vault umgeht: wo die Projektnotizen liegen, wann sie gelesen und wann sie aktualisiert werden. Auf jedem Rechner gleich.
+A plugin for [Claude Code](https://claude.com/claude-code) that teaches every session how to work with your [Obsidian](https://obsidian.md) vault: where the project notes live, when to read them and when to update them. The same on every machine.
 
-Regeln, Vorlagen und Meldungen des Plugins sind auf Deutsch.
+## What it does
 
-## Was es macht
+- Loads the `CLAUDE.md` file from your vault into context at the start of every session.
+- Ships a template for that rules file: one note per project at `Projects/<repo folder name>.md` with the sections Status, Next step, Open questions and Decisions.
+- Sets up a machine with one command: `/obsidian-vault:setup`.
 
-- Lädt beim Start jeder Session die Datei `CLAUDE.md` aus deinem Vault in den Kontext.
-- Bringt eine Vorlage für diese Regeldatei mit: eine Notiz pro Projekt unter `Projekte/<Repo-Ordnername>.md` mit den Abschnitten Stand, Nächster Schritt, Offene Fragen und Entscheidungen.
-- Richtet einen Rechner mit einem Befehl ein: `/obsidian-vault:setup`.
+## How it works
 
-## Wie es funktioniert
+The rules live in the vault, not in the plugin. That has two consequences:
 
-Die Regeln liegen im Vault, nicht im Plugin. Das hat zwei Folgen:
+- They travel with your vault sync to every machine. You change them once in Obsidian, and every session on every machine sees the new version.
+- The plugin itself is only a small `SessionStart` hook ([hooks/vault.sh](hooks/vault.sh)) and never needs an update when your rules change.
 
-- Sie wandern mit deinem Vault-Sync auf jedes System. Du änderst sie einmal in Obsidian, und jede Session auf jedem Rechner kennt die neue Fassung.
-- Das Plugin selbst ist nur ein kleiner `SessionStart`-Hook ([hooks/vault.sh](hooks/vault.sh)) und muss für Regeländerungen nie aktualisiert werden.
+The only thing that differs per machine is the path to the vault. It is stored as one line in `~/.claude/obsidian-vault`.
 
-Pro Rechner unterscheidet sich nur der Pfad zum Vault. Er steht als eine Zeile in `~/.claude/obsidian-vault`.
-
-## Voraussetzungen
+## Requirements
 
 - Claude Code
-- Ein Obsidian-Vault, also ein Ordner mit Markdown-Dateien. Obsidian muss dafür nicht laufen.
-- Für mehrere Rechner: ein Sync für den Vault (Obsidian Sync, Git, iCloud oder ähnlich). Das Plugin synchronisiert nichts.
+- An Obsidian vault, which is a folder of Markdown files. Obsidian does not need to be running.
+- For several machines: a sync for the vault (Obsidian Sync, Git, iCloud or similar). The plugin syncs nothing.
 
 ## Installation
 
@@ -34,86 +32,86 @@ In Claude Code:
 /plugin install obsidian-vault@obsidian-vault
 ```
 
-Danach einmal pro Rechner:
+Then once per machine:
 
 ```text
 /obsidian-vault:setup
 ```
 
-Der Befehl
+The command
 
-1. findet deinen Vault über Obsidians eigene Vault-Liste oder fragt nach dem Pfad,
-2. speichert den Pfad in `~/.claude/obsidian-vault`,
-3. trägt den Vault nach deiner Bestätigung in `~/.claude/settings.json` unter `permissions.additionalDirectories` ein, damit Sessions ohne Rückfrage darauf zugreifen können,
-4. legt `CLAUDE.md` und `Projekte/_Vorlage.md` im Vault an, falls sie fehlen. Vorhandene Dateien werden nicht überschrieben.
+1. finds your vault through Obsidian's own vault list, or asks for the path,
+2. saves the path to `~/.claude/obsidian-vault`,
+3. after you confirm, adds the vault to `permissions.additionalDirectories` in `~/.claude/settings.json`, so sessions can access it without asking each time,
+4. creates `CLAUDE.md` and `Projects/_Template.md` in the vault if they are missing. Existing files are not overwritten.
 
-Du kannst den Pfad auch direkt mitgeben: `/obsidian-vault:setup ~/Dokumente/MeinVault`
+You can also pass the path directly: `/obsidian-vault:setup ~/Documents/MyVault`
 
-Die Einrichtung gilt ab der nächsten Session.
+The setup takes effect from the next session.
 
-## Aufbau im Vault
+## Vault layout
 
 ```text
-MeinVault/
-├── CLAUDE.md            Regeln für Claude, wird in jeder Session geladen
-└── Projekte/
-    ├── _Vorlage.md      Vorlage für neue Projektnotizen
-    └── mein-projekt.md  eine Notiz pro Projekt, benannt nach dem Repo-Ordner
+MyVault/
+├── CLAUDE.md            rules for Claude, loaded into every session
+└── Projects/
+    ├── _Template.md     template for new project notes
+    └── my-project.md    one note per project, named after the repo folder
 ```
 
-Eine Projektnotiz sieht so aus:
+A project note looks like this:
 
 ```markdown
 ---
-status: aktiv
+status: active
 repo:
-aktualisiert:
+updated:
 ---
 
-## Stand
-## Nächster Schritt
-## Offene Fragen
-## Entscheidungen
+## Status
+## Next step
+## Open questions
+## Decisions
 ```
 
-Außerhalb von `Projekte/` liest Claude nur und schreibt nichts, außer du bittest ausdrücklich darum.
+Outside `Projects/`, Claude only reads and writes nothing unless you explicitly ask.
 
-## Regeln anpassen
+## Changing the rules
 
-Bearbeite `CLAUDE.md` in deinem Vault. Die Datei wird bei jedem Sessionstart vollständig in den Kontext geladen, also halte sie kurz. Die mitgelieferte Fassung steht in [vault-template/CLAUDE.md](vault-template/CLAUDE.md).
+Edit `CLAUDE.md` in your vault. The whole file is loaded into context at every session start, so keep it short. The shipped version is in [vault-template/CLAUDE.md](vault-template/CLAUDE.md).
 
-## Konfiguration
+## Configuration
 
-| Was | Wo |
+| What | Where |
 | --- | --- |
-| Vault-Pfad | eine Zeile in `~/.claude/obsidian-vault`, `~` am Anfang ist erlaubt |
-| Vault-Pfad überschreiben | Umgebungsvariable `OBSIDIAN_VAULT`, hat Vorrang vor der Datei |
-| Zugriff ohne Rückfrage | `permissions.additionalDirectories` in `~/.claude/settings.json` |
+| Vault path | one line in `~/.claude/obsidian-vault`, a leading `~` is allowed |
+| Override the vault path | environment variable `OBSIDIAN_VAULT`, takes precedence over the file |
+| Access without prompts | `permissions.additionalDirectories` in `~/.claude/settings.json` |
 
-Ist auf einem Rechner kein Vault eingerichtet, schreibt Claude dort nichts in einen Vault und weist nur auf `/obsidian-vault:setup` hin.
+If no vault is set up on a machine, Claude writes nothing into any vault there and only points to `/obsidian-vault:setup`.
 
-## Grenzen
+## Limits
 
-- Der Hook ist ein `sh`-Skript. Auf macOS und Linux läuft er direkt, unter Windows ist er ungetestet.
-- Claude aktualisiert Notizen, weil die Regeln es verlangen, nicht durch einen erzwungenen Schritt am Session-Ende. Es kann also vorkommen, dass eine Notiz nicht nachgezogen wird.
-- In den Vault gehören keine Zugangsdaten. Alles, was dort steht, kann in den Kontext einer Session gelangen.
+- The hook is an `sh` script. It runs as is on macOS and Linux; on Windows it is untested.
+- Claude updates notes because the rules ask for it, not through an enforced step at the end of a session. A note can therefore be left without an update.
+- Keep credentials out of the vault. Anything in it can end up in a session's context.
 
-## Entfernen
+## Uninstalling
 
 ```text
 /plugin uninstall obsidian-vault@obsidian-vault
 ```
 
-Danach bei Bedarf `~/.claude/obsidian-vault` löschen und den Vault-Eintrag aus `permissions.additionalDirectories` nehmen. Dein Vault bleibt unberührt.
+Afterwards, delete `~/.claude/obsidian-vault` if you like and remove the vault entry from `permissions.additionalDirectories`. Your vault is left untouched.
 
-## Entwicklung
+## Development
 
 ```bash
 sh test.sh
 ```
 
-Der Test prüft den Hook mit fehlendem Vault, mit Pfaddatei und mit `OBSIDIAN_VAULT`.
+The test checks the hook with a missing vault, with the path file and with `OBSIDIAN_VAULT`.
 
-## Lizenz
+## License
 
 [MIT](LICENSE)
