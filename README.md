@@ -49,6 +49,20 @@ You can also pass the path directly: `/obsidian-vault:setup ~/Documents/MyVault`
 
 The setup takes effect from the next session.
 
+## How to tell it is working
+
+Every session start prints one line, so the plugin never fails silently:
+
+| You see | Meaning |
+| --- | --- |
+| `obsidian-vault: rules loaded from …/CLAUDE.md` | Working. Claude has your rules. |
+| `obsidian-vault is NOT active: no vault path is configured.` | Setup has not run on this machine. |
+| `obsidian-vault is NOT active: the vault folder … does not exist` | The path is set, but the vault has not synced here or was moved. |
+| `obsidian-vault is NOT active: …/CLAUDE.md is missing or empty.` | The folder is there, the rules file is not. |
+| no line at all | The plugin is not installed or not enabled. Check `/plugin`. |
+
+Every "NOT active" case is fixed by `/obsidian-vault:setup`.
+
 ## Vault layout
 
 ```text
@@ -88,7 +102,7 @@ Edit `CLAUDE.md` in your vault. The whole file is loaded into context at every s
 | Override the vault path | environment variable `OBSIDIAN_VAULT`, takes precedence over the file |
 | Access without prompts | `permissions.additionalDirectories` in `~/.claude/settings.json` |
 
-If no vault is set up on a machine, Claude writes nothing into any vault there and only points to `/obsidian-vault:setup`.
+While the plugin is not active on a machine, Claude writes nothing into any vault there.
 
 ## Limits
 
@@ -110,7 +124,7 @@ Afterwards, delete `~/.claude/obsidian-vault` if you like and remove the vault e
 sh test.sh
 ```
 
-The test checks the hook with a missing vault, with the path file and with `OBSIDIAN_VAULT`.
+The test checks every status line above, that rules with quotes, backslashes and tabs arrive intact, and `OBSIDIAN_VAULT`. It needs `python3` to parse the hook's JSON output.
 
 ## License
 
