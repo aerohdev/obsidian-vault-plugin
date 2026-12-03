@@ -4,13 +4,13 @@ This file is loaded into every Claude Code session. Changes here take effect on 
 
 ## Where things live
 
-- `Projects/<name>.md`: exactly one note per project. `<name>` is the folder name of the Git repo (e.g. `my-project`).
+- `Projects/<name>.md`: exactly one note per project. `<name>` is the project's folder name (e.g. `my-project`). A project does not have to be a Git repo.
 - `Projects/_Template.md`: template for new project notes.
 - Everything outside `Projects/` belongs to the user. Read only there, never write, unless explicitly asked.
 
 ## Finding the note for the current project
 
-1. Name = folder name of the session's Git root.
+1. Name = folder name of the session's Git root, or of the project folder itself if it is not a Git repo.
 2. File = `Projects/<name>.md`.
 3. If it does not exist: ask once whether to create it from the template.
 
